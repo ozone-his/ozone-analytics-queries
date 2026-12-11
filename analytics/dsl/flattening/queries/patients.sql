@@ -142,7 +142,7 @@ FROM (
                             identifier.identifier,
                             identifier.preferred,
                             identifier.voided,
-                            identifier.location_id,
+                            NULLIF(identifier.location_id, 0) AS location_id,
                             CASE
                                 WHEN REGEXP(identifier.identifier, '^[A-Za-z][0-9]{2}')
                                 THEN CONCAT(UPPER(SUBSTRING(identifier.identifier, 1, 1)), CAST(TRY_CAST(SUBSTRING(identifier.identifier, 2, 2) AS INT) AS STRING))
