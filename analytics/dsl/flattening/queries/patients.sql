@@ -142,8 +142,6 @@ FROM (
                             identifier.identifier,
                             identifier.preferred,
                             identifier.voided,
-                            -- Debezium writes a column's default in place of NULL, so an identifier with no
-                            -- location arrives as 0 where the column has DEFAULT 0. No location has id 0.
                             NULLIF(identifier.location_id, 0) AS location_id,
                             CASE
                                 WHEN REGEXP(identifier.identifier, '^[A-Za-z][0-9]{2}')
